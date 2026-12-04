@@ -45,6 +45,25 @@ Content: language configuration as a JSON object with all the transliteration
 rules as they are read by the application. If the table inherits from a parent,
 the computed values from the merged tables are shown.
 
+## `GET /lang/<lang>`
+
+Show general properties of a language.
+
+### URI parameters
+
+- `<lang>`: Language code as given by the `/languages` endpoint. 
+
+### Response code
+
+`200 OK`
+
+### Response body
+
+MIME type: `application/json`
+
+Content: language configuration as a JSON object with all the general options:
+directions, case sensitivity, MARC code, etc.
+
 ## `GET /options/<lang>`
 
 Get options available for a script.

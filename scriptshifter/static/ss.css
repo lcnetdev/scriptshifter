@@ -1,0 +1,118 @@
+body{
+    font-family: Avenir,Helvetica,Arial,sans-serif;
+}
+
+main.wrapper {
+    margin-top: 2rem;
+}
+
+textarea{
+    width: 99%;
+    height: 15vh;
+    padding: 0.5em;
+}
+
+h1, h2, h3, h4, a {
+    color: #0060F0;
+}
+
+.button.button-outline:focus, .button.button-outline:hover,
+button.button-outline:focus, button.button-outline:hover,
+input[type='button'].button-outline:focus,
+input[type='button'].button-outline:hover,
+input[type='reset'].button-outline:focus,
+input[type='reset'].button-outline:hover,
+input[type='submit'].button-outline:focus,
+input[type='submit'].button-outline:hover {
+    border-color: #3090FF;
+    color: #3090FF;
+}
+
+.button:focus, .button:hover, button:focus, button:hover,
+input[type='button']:focus, input[type='button']:hover,
+input[type='reset']:focus, input[type='reset']:hover,
+input[type='submit']:focus, input[type='submit']:hover {
+    border-color: #3090FF;
+    background-color: #3090FF;
+}
+
+input[type='email']:focus, input[type='number']:focus,
+input[type='password']:focus, input[type='search']:focus,
+input[type='tel']:focus, input[type='text']:focus,
+input[type='url']:focus, textarea:focus, select:focus {
+    border-color: #0060F0;
+}
+
+a:visited {
+    color: #8050F0;
+}
+
+fieldset.float-left { margin-right: 2rem; }
+
+div.about_btn {
+    text-align: right;
+}
+
+.button, button, input[type='button'], input[type='reset'],
+input[type='submit'] {
+    background-color: #0060F0;
+    border-color: #0060F0;
+}
+
+.button.button-outline, button.button-outline,
+input[type='button'].button-outline, input[type='reset'].button-outline,
+input[type='submit'].button-outline {
+    color: #0060F0;
+}
+
+#results{
+    font-size: 1.25em;
+    padding: 1em;
+    margin-bottom: 1em;
+}
+
+#feedback_cont {
+    margin: 4em;
+    padding: 4em;
+    background-color: whitesmoke;
+}
+
+pre.warnings { border-left: 0.3rem solid #FF5722 !important; }
+
+.hidden { display: none !important; }
+
+.subtitle {
+    margin-top: -1.8rem;
+    font-size: 2rem;
+    font-style: italic;
+    color: #0060F0;
+}
+
+p.input_descr {
+    font-size: 80%;
+    font-style: italic;
+    margin-bottom: .5rem;
+}
+
+.center {
+    display: block;
+    margin: 20px auto;
+}
+
+.option {
+    display: inline-block;
+    float: left;
+    margin-right: .4em;
+}
+
+.comment {font-size: 90%; }
+
+footer {
+    background-color: whitesmoke;
+    padding: 2rem;
+}
+
+#version_info {
+    font-size: 90%;
+    font-style: italic;
+}
