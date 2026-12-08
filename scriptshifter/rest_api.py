@@ -17,7 +17,8 @@ from scriptshifter import (
         SMTP_HOST, SMTP_PORT,
         FEEDBACK_PATH)
 from scriptshifter.exceptions import ApiError
-from scriptshifter.tables import list_tables, get_language
+from scriptshifter.tables import (
+        list_tables, get_connection, get_lang_general, get_language)
 from scriptshifter.trans import transliterate
 
 
@@ -97,6 +98,17 @@ def dump_table(lang):
     Dump a language configuration from the DB.
     """
     return get_language(lang)
+
+
+@app.route("/lang/<lang>", methods=["GET"])
+def get_general(lang):
+    """
+    Get general properties for a language.
+    """
+    with get_connection() as conn:
+        data = get_lang_general(conn, lang)["data"]
+
+    return jsonify(data)
 
 
 @app.route("/options/<lang>", methods=["GET"])

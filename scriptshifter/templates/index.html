@@ -1,73 +1,18 @@
 {% extends "layout.html" %}
 {% set title ='S|Ƨ ScriptƧhifter' %}
 {% block body %}
-
-    <style>
-
-        body{
-            font-family: Avenir,Helvetica,Arial,sans-serif;
-        }
-
-        textarea{
-            width: 99%;
-            height: 15vh;
-            padding: 0.5em;
-        }
-
-        fieldset.float-left { margin-right: 2rem; }
-
-        #results{
-            font-size: 1.25em;
-            background-color: whitesmoke;
-            padding: 1em;
-            margin-bottom: 1em;
-        }
-
-        #feedback_cont {
-            margin: 4em;
-            padding: 4em;
-            background-color: whitesmoke;
-        }
-
-        pre.warnings { border-left: 0.3rem solid #FF5722 !important; }
-
-        .hidden { display: none !important; }
-
-        p.input_descr {
-            font-size: 80%;
-            font-style: italic;
-            margin-bottom: .5rem;
-        }
-
-        .center {
-            display: block;
-            margin: 20px auto;
-        }
-
-        .option {
-            display: inline-block;
-            float: left;
-            margin-right: .4em;
-        }
-
-        .comment {font-size: 90%; }
-
-    </style>
-
-
     <form id="transliterate" action="/trans" method="POST">
-        <fieldset>
-            <label for="lang">Language</label>
-            <select id="lang" name="lang">
-                {% for k, v in languages %}
-                    <option value="{{ k }}">{{ v["label"] }}</option>
-                {% endfor %}
-            </select>
-        </fieldset>
+        <div class="row">
+            <fieldset class="column">
+                <label for="lang">Language</label>
+                <select id="lang" name="lang">
+                    {% for k, v in languages %}
+                        <option value="{{ k }}">{{ v["label"] }}</option>
+                    {% endfor %}
+                </select>
+            </fieldset>
 
-        <div class="clearfix">
-            <h3>General Options</h3>
-            <fieldset class="float-left">
+            <fieldset class="column">
                 <legend>Direction</legend>
                 <div class="option">
                     <label class="label-inline" for="s2r">Script to Roman</label>
@@ -81,7 +26,7 @@
                             type="radio" id="opt_r2s" name="t_dir" value="r2s">
                 </div>
             </fieldset>
-            <fieldset class="option">
+            <fieldset class="column option">
                 <legend>Capitalize</legend>
                 <div class="option">
                     <label class="label-inline" for="no-change">No change</label>
@@ -101,21 +46,26 @@
         </div>
         <div id="options" class="clearfix"></div>
 
-        <label for="text">Input text</label>
-        <textarea id="text" name="text"></textarea>
+        <div class="row">
+            <div class="column">
+                <label for="text">Input text</label>
+                <textarea id="text" name="text"></textarea>
+
+            <fieldset>
+                <input class="button button-primary" type="submit" value="Transliterate!">
+            </fieldset>
+            </div>
+
+            <div id="results_cont" class="column">
+                <label for="results">Output text</label>
+                <img id="loader_results" src="/static/loading.gif" class="hidden"/>
+                <div id="results" name="results">Results will appear here.</div>
+            </div>
+        </div>
 
         <div id="warnings-toggle" class="hidden">
             <pre class="warnings"><code id="warnings"></code></pre>
         </div>
-
-        <div id="results_cont">
-            <img id="loader_results" src="/static/loading.gif" class="hidden"/>
-            <div id="results">Results will appear here.</div>
-        </div>
-
-        <fieldset>
-            <input class="button button-primary" type="submit" value="Transliterate!">
-        </fieldset>
 
         {% if feedback_form %}
         <fieldset id="feedback_btn_cont" class="hidden">
