@@ -10,63 +10,88 @@ if (location.search) location.search.substr(1).split("&").forEach(function(item)
     (qd[k] = qd[k] || []).push(v)
 })
 
+const dir_radio = document.getElementById("transliterate").elements["t_dir"];
+const opt_s2r = document.getElementById("opt_s2r");
+const opt_r2s = document.getElementById("opt_r2s");
+
+function check_dir_support(lang) {
+    // Disable unsupported directions.
+    fetch('/lang/' + lang)
+    .then(response=>response.json())
+    .then((data) => {
+        if (data.has_s2r == false) {
+            dir_radio.value = opt_r2s.value;
+            opt_r2s.removeAttribute("disabled");
+            opt_s2r.setAttribute("disabled", "");
+        } else if (data.has_r2s == false) {
+            dir_radio.value = opt_s2r.value;
+            opt_s2r.removeAttribute("disabled");
+            opt_r2s.setAttribute("disabled", "");
+        } else {
+            opt_s2r.removeAttribute("disabled");
+            opt_r2s.removeAttribute("disabled");
+        }
+    });
+}
 
 document.getElementById('lang').addEventListener('change',(event)=>{
     let lang = document.getElementById("lang").value;
 
     fetch('/options/' + lang)
-      .then(response=>response.json())
-        .then((data) => {
-            document.getElementById("options").replaceChildren();
-            if (data.length > 0) {
-                let hdr = document.createElement("h3");
-                hdr.innerText = "Language options";
-                document.getElementById("options").append(hdr);
-            }
-            data.forEach((opt)=>{
-                let fset = document.createElement("fieldset");
-                fset.setAttribute("class", "float-left");
-                fset.setAttribute("class", "option");
-                let label = document.createElement("label");
-                label.setAttribute("for", opt.id);
-                label.append(opt.label);
+    .then(response=>response.json())
+    .then((data) => {
+        document.getElementById("options").replaceChildren();
+        if (data.length > 0) {
+            let hdr = document.createElement("h3");
+            hdr.innerText = "Language options";
+            document.getElementById("options").append(hdr);
+        }
+        data.forEach((opt)=>{
+            let fset = document.createElement("fieldset");
+            fset.setAttribute("class", "float-left");
+            fset.setAttribute("class", "option");
+            let label = document.createElement("label");
+            label.setAttribute("for", opt.id);
+            label.append(opt.label);
 
-                var input;
-                if (opt.type == "list") {
-                    input = document.createElement("select");
-                    opt.options.forEach((sel) => {
-                        let option = document.createElement("option");
-                        option.append(sel.label);
-                        option.value = sel.id;
-                        if (option.value == opt.default) {
-                            option.selected = true;
-                        };
-                        input.append(option);
-                    })
-                } else if (opt.type == "boolean") {
-                    // Use checkbox for boolean type.
-                    input = document.createElement("input");
-                    input.setAttribute("type", "checkbox");
-                    if (opt.default) {
-                        input.setAttribute("checked", 1);
-                    }
-                } else {
-                    // Use text for all other types.
-                    input = document.createElement("input");
-                    input.value = opt.default;
+            var input;
+            if (opt.type == "list") {
+                input = document.createElement("select");
+                opt.options.forEach((sel) => {
+                    let option = document.createElement("option");
+                    option.append(sel.label);
+                    option.value = sel.id;
+                    if (option.value == opt.default) {
+                        option.selected = true;
+                    };
+                    input.append(option);
+                })
+            } else if (opt.type == "boolean") {
+                // Use checkbox for boolean type.
+                input = document.createElement("input");
+                input.setAttribute("type", "checkbox");
+                if (opt.default) {
+                    input.setAttribute("checked", 1);
                 }
-                input.setAttribute("id", opt.id);
-                input.setAttribute("name", opt.id);
-                input.classList.add("option_i");
+            } else {
+                // Use text for all other types.
+                input = document.createElement("input");
+                input.value = opt.default;
+            }
+            input.setAttribute("id", opt.id);
+            input.setAttribute("name", opt.id);
+            input.classList.add("option_i");
 
-                let descr = document.createElement("p");
-                descr.setAttribute("class", "input_descr");
-                descr.append(opt.description);
+            let descr = document.createElement("p");
+            descr.setAttribute("class", "input_descr");
+            descr.append(opt.description);
 
-                fset.append(label, descr, input);
-                document.getElementById("options").append(fset);
-            });
+            fset.append(label, descr, input);
+            document.getElementById("options").append(fset);
         });
+    });
+
+    check_dir_support(lang);
 
     set_permalink();
     event.preventDefault();
@@ -84,14 +109,13 @@ if (nav_lang != undefined) {
         }
         return true;
     })
+    check_dir_support(nav_lang);
 }
 // Trigger the change event to process lang options.
 document.getElementById('lang').dispatchEvent(new Event('change'));
 
 // Change transliteration direction option based on query string.
 const t_dir = qd["dir"];
-const opt_s2r = document.getElementById("opt_s2r");
-const opt_r2s = document.getElementById("opt_r2s");
 if (t_dir == "r2s") {
     opt_r2s.setAttribute("checked", "");
     opt_s2r.removeAttribute("checked");

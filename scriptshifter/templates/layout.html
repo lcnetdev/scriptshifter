@@ -6,15 +6,29 @@
                 href="{{ url_for('static', filename='normalize.css') }}">
         <link rel="stylesheet"
                 href="{{ url_for('static', filename='milligram.min.css') }}">
+        <link rel="stylesheet"
+                href="{{ url_for('static', filename='ss.css') }}">
         <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
     <body>
         <main class="wrapper">
           <section class="section">
             <div class="container">
-            {% block header %}
-                <h1 class="title is-1">{{ title }}</h1>
-            {% endblock %}
+                <div class="row">
+                    {% block header %}
+                        <header class="column">
+                            <h1 class="title is-1">{{ title }}</h1>
+                            <p class="subtitle">ALA-LC Transliteration Tool</p>
+                        </header>
+                        <div class="column column-20 about_btn">
+                            <a
+                                class="button button-outline"
+                                href="https://bibframe.org/docs/view/documentation-scriptshifter/index.md"
+                                target="_blank"
+                                >About</a>
+                        </div>
+                    {% endblock %}
+                </div>
                 <div class="content">
                 {% block body %}{% endblock %}
                 </div>
@@ -22,8 +36,12 @@
           </section>
         </main>
         <footer>
-            <p>Scriptshifter version: tag {{ version_info[0] }} &mdash;&nbsp;
-            commit # {{ version_info[1] }}</p>
+            <div class="container">
+                <p id="version_info">
+                    Scriptshifter version: tag {{ version_info[0] }} &mdash;&nbsp;
+                    commit # {{ version_info[1] }}
+                </p>
+            </div>
         </footer>
     </body>
 </html>
